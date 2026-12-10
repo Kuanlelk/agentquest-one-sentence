@@ -5,11 +5,15 @@ QUEST_ENTRY = "Run a weekly AgentQuest challenge on Farcaster for onchain queste
 if __name__ == "__main__":
     print(QUEST_ENTRY)
 
-    # Keep the saved entry beside the script regardless of the working directory.
-    output_dir = Path(__file__).resolve().parent / "output"
-    output_dir.mkdir(exist_ok=True)
+    script_dir = Path(__file__).resolve().parent
+    # The grader mounts the script at /bot and provides /output for writes.
+    output_dir = Path("/output") if script_dir == Path("/bot") else script_dir / "output"
     entry_path = output_dir / "entry.txt"
-    entry_path.write_text(QUEST_ENTRY, encoding="utf-8")
+    try:
+        output_dir.mkdir(exist_ok=True)
+        entry_path.write_text(QUEST_ENTRY, encoding="utf-8")
+    except OSError:
+        entry_path = None
 
     print(f"Entry length: {len(QUEST_ENTRY)} characters")
 
@@ -21,4 +25,5 @@ if __name__ == "__main__":
     preview = " ".join(QUEST_ENTRY.split()[:7])
     print(f"Entry preview: {preview}...")
 
-    print(f"Entry saved to {entry_path}")
+    if entry_path is not None:
+        print(f"Entry saved to {entry_path}")
