@@ -9,3 +9,5 @@ if __name__ == "__main__":
     output_dir = Path(__file__).resolve().parent / "output"
     output_dir.mkdir(exist_ok=True)
     (output_dir / "entry.txt").write_text(QUEST_ENTRY, encoding="utf-8")
+
+    print(f"Entry length: {len(QUEST_ENTRY)} characters")
